@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electromagnetic Spectrum Quiz 電磁光譜溫習遊戲</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(120deg, #e0f7fa, #f3e5f5);
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        h1 {
+            text-align: center;
+            color: #7b1fa2;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+        .sub-title {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .score-bar {
+            background: #f3e5f5;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        /* 頂部電磁波圖示欄 */
+        .spectrum-banner {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px dashed #ce93d8;
+        }
+        .wave-item {
+            text-align: center;
+            width: 90px;
+            font-size: 13px;
+        }
+        .wave-icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+        /* 題目區塊 */
+        .question {
+            margin: 25px 0;
+            padding: 18px;
+            border-radius: 10px;
+            background: #fafafa;
+            border-left: 6px solid #7b1fa2;
+        }
+        .q-title {
+            font-size: 16px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        /* 選擇題樣式 */
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ffffff;
+            border: 1px solid #ddd;
+            transition: 0.2s ease;
+        }
+        .option:hover {
+            background: #e8f5e9;
+        }
+        .option.selected {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .option.correct {
+            background: #c8e6c9;
+            border-color: #388e3c;
+        }
+        .option.wrong {
+            background: #ffcdd2;
+            border-color: #d32f2f;
+        }
+        .opt-icon {
+            font-size: 20px;
+        }
+        /* 配對題布局 */
+        .match-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .match-col {
+            width: 48%;
+        }
+        .match-col h4 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #7b1fa2;
+        }
+        .match-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: #e3f2fd;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #90caf9;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .match-item.selected {
+            background: #1976d2;
+            color: #fff;
+        }
+        .match-item.correct {
+            background: #c8e6c9;
+            border-color: #388e3c;
+        }
+        .match-item.wrong {
+            background: #ffcdd2;
+            border-color: #d32f2f;
+        }
+        /* 按鈕 & 結果 */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #7b1fa2;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #6a1b9a;
+        }
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 電磁光譜溫習挑戰<br>Electromagnetic Spectrum Quiz</h1>
+        <p class="sub-title">中三溫習 | S3 Revision  總分 Total: 10 分</p>
+
+        <div class="score-bar">
+            當前分數 Score：<span id="score">0</span> / 10
+        </div>
+
+        <!-- 電磁波圖示總覽 -->
+        <div class="spectrum-banner">
+            <div class="wave-item">
+                <div class="wave-icon">📻</div>
+                <div>無線電波<br>Radio Waves</div>
+            </div>
+            <div class="wave-item">
+                <div class="wave-icon">📡</div>
+                <div>微波<br>Microwaves</div>
+            </div>
+            <div class="wave-item">
+                <div class="wave-icon">🔥</div>
+                <div>紅外線<br>Infrared</div>
+            </div>
+            <div class="wave-item">
+                <div class="wave-icon">💡</div>
+                <div>可見光<br>Visible Light</div>
+            </div>
+            <div class="wave-item">
+                <div class="wave-icon">☀️</div>
+                <div>紫外線<br>UV Rays</div>
+            </div>
+            <div class="wave-item">
+                <div class="wave-icon">🦴</div>
+                <div>X光<br>X-rays</div>
+            </div>
+            <div class="wave-item">
+                <div class="wave-icon">☢️</div>
+                <div>伽馬射線<br>Gamma Rays</div>
+            </div>
+        </div>
+
+        <!-- 選擇題 1 -->
+        <div class="question">
+            <p class="q-title">
+                <strong>1. 哪一種電磁波的波長最長？<br>Which electromagnetic wave has the longest wavelength?</strong>
+            </p>
+            <div class="option" data-q="1" data-ans="A">
+                <span class="opt-icon">📻</span> A. 無線電波 Radio Waves
+            </div>
+            <div class="option" data-q="1" data-ans="B">
+                <span class="opt-icon">📡</span> B. 微波 Microwaves
+            </div>
+            <div class="option" data-q="1" data-ans="C">
+                <span class="opt-icon">🦴</span> C. X 光 X-rays
+            </div>
+            <div class="option" data-q="1" data-ans="D">
+                <span class="opt-icon">☢️</span> D. 伽馬射線 Gamma Rays
+            </div>
+        </div>
+
+        <!-- 選擇題 2 -->
+        <div class="question">
+            <p class="q-title">
+                <strong>2. 紅外線的潛在危害是什麼？<br>What is the potential hazard of infrared radiation?</strong>
+            </p>
+            <div class="option" data-q="2" data-ans="A">A. 曬傷 Sunburn</div>
+            <div class="option" data-q="2" data-ans="B">B. 灼傷 Burns</div>
+            <div class="option" data-q="2" data-ans="C">C. 白內障 Cataracts</div>
+            <div class="option" data-q="2" data-ans="D">D. 視網膜損傷 Retina damage</div>
+        </div>
+
+        <!-- 選擇題 3 -->
+        <div class="question">
+            <p class="q-title">
+                <strong>3. 可見光可能造成什麼傷害？<br>What harm may visible light cause?</strong>
+            </p>
+            <div class="option" data-q="3" data-ans="A">A. 皮膚癌 Skin cancer</div>
+            <div class="option" data-q="3" data-ans="B">B. 灼傷 Burns</div>
+            <div class="option" data-q="3" data-ans="C">C. 視網膜損傷 Retina damage</div>
+            <div class="option" data-q="3" data-ans="D">D. DNA 突變 DNA mutation</div>
+        </div>
+
+        <!-- 選擇題 4 -->
+        <div class="question">
+            <p class="q-title">
+                <strong>4. 哪一種電磁波的能量最高？<br>Which electromagnetic wave has the highest energy?</strong>
+            </p>
+            <div class="option" data-q="4" data-ans="A">
+                <span class="opt-icon">☀️</span> A. 紫外線 UV Rays
+            </div>
+            <div class="option" data-q="4" data-ans="B">
+                <span class="opt-icon">📻</span> B. 無線電波 Radio Waves
+            </div>
+            <div class="option" data-q="4" data-ans="C">
+                <span class="opt-icon">☢️</span> C. 伽馬射線 Gamma Rays
+            </div>
+            <div class="option" data-q="4" data-ans="D">
+                <span class="opt-icon">📡</span> D. 微波 Microwaves
+            </div>
+        </div>
+
+        <!-- 選擇題 5 -->
+        <div class="question">
+            <p class="q-title">
+                <strong>5. 關於電磁波，哪一項描述正確？<br>Which statement about electromagnetic waves is correct?</strong>
+            </p>
+            <div class="option" data-q="5" data-ans="A">A. 波長越短，能量越短 The shorter wavelength, the lower energy</div>
+            <div class="option" data-q="5" data-ans="B">B. 波長越長，危險性越高 The longer wavelength, the more dangerous</div>
+            <div class="option" data-q="5" data-ans="C">C. 波長越短，能量越高、越危險 The shorter wavelength, the higher energy & more dangerous</div>
+            <div class="option" data-q="5" data-ans="D">D. 能量與波長無關 Energy has no relation to wavelength</div>
+        </div>
+
+        <!-- 配對題 6-10 -->
+        <div class="question">
+            <p class="q-title">
+                <strong>6-10 配對題：電磁波 ↔ 應用場景<br>Matching: Electromagnetic waves ↔ Applications</strong>
+            </p>
+            <div class="match-container">
+                <div class="match-col">
+                    <h4>🌊 電磁波 Electromagnetic Waves</h4>
+                    <div class="match-item" data-id="1">📻 無線電波 Radio Waves</div>
+                    <div class="match-item" data-id="2">📡 微波 Microwaves</div>
+                    <div class="match-item" data-id="3">🔥 紅外線 Infrared</div>
+                    <div class="match-item" data-id="4">💡 可見光 Visible Light</div>
+                    <div class="match-item" data-id="5">☀️ 紫外線 UV Rays</div>
+                </div>
+                <div class="match-col">
+                    <h4>🔧 應用 Applications</h4>
+                    <div class="match-item" data-val="C">手機通訊 Mobile communication</div>
+                    <div class="match-item" data-val="D">雷達 Radar</div>
+                    <div class="match-item" data-val="E">電視遙控器 TV remote</div>
+                    <div class="match-item" data-val="B">照明 Lighting</div>
+                    <div class="match-item" data-val="A">驗鈔機 Banknote checker</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" id="submitBtn">提交答案 Submit Answers</button>
+
+        <div class="result" id="result">
+            <h2>📝 測驗結果 Result</h2>
+            <p id="result-text"></p>
+        </div>
+    </div>
+
+    <script>
+        // 選擇題正確答案
+        const answerQ = {1:"A",2:"B",3:"C",4:"C",5:"C"};
+        // 配對題正確對應
+        const answerMatch = {1:"C",2:"D",3:"E",4:"B",5:"A"};
+
+        let selectedLeftId = null;
+        let userMatchAnswer = {};
+        let totalScore = 0;
+
+        // 選擇題點選
+        document.querySelectorAll(".option").forEach(opt => {
+            opt.addEventListener("click", function(){
+                let qNum = this.dataset.q;
+                document.querySelectorAll(`.option[data-q="${qNum}"]`).forEach(o=>{
+                    o.classList.remove("selected","correct","wrong");
+                });
+                this.classList.add("selected");
+            });
+        });
+
+        // 配對題 - 左欄（電磁波）
+        document.querySelectorAll(".match-col:first-child .match-item").forEach(item => {
+            item.addEventListener("click", function(){
+                document.querySelectorAll(".match-item").forEach(i=>i.classList.remove("selected"));
+                selectedLeftId = this.dataset.id;
+                this.classList.add("selected");
+            });
+        });
+
+        // 配對題 - 右欄（應用）
+        document.querySelectorAll(".match-col:last-child .match-item").forEach(item => {
+            item.addEventListener("click", function(){
+                if(!selectedLeftId) return;
+                userMatchAnswer[selectedLeftId] = this.dataset.val;
+                document.querySelectorAll(".match-item").forEach(i=>i.classList.remove("selected"));
+                this.classList.add("selected");
+                selectedLeftId = null;
+            });
+        });
+
+        // 提交批改
+        document.getElementById("submitBtn").addEventListener("click", function(){
+            totalScore = 0;
+
+            // 批改選擇題（5題）
+            for(let q in answerQ){
+                let choose = document.querySelector(`.option[data-q="${q}"].selected`);
+                if(choose){
+                    if(choose.dataset.ans === answerQ[q]){
+                        totalScore++;
+                        choose.classList.add("correct");
+                    }else{
+                        choose.classList.add("wrong");
+                        document.querySelector(`.option[data-q="${q}"][data-ans="${answerQ[q]}"]`).classList.add("correct");
+                    }
+                }
+            }
+
+            // 批改配對題（5題）
+            for(let id in answerMatch){
+                if(userMatchAnswer[id] === answerMatch[id]){
+                    totalScore++;
+                }
+            }
+
+            // 更新分數
+            document.getElementById("score").innerText = totalScore;
+
+            // 雙語成績評語
+            let msg = "";
+            if(totalScore >= 8){
+                msg = `🎉 優秀 Excellent!\n你取得 ${totalScore} / 10 分\nYou scored ${totalScore} out of 10`;
+            }else if(totalScore >= 5){
+                msg = `👍 不錯 Good job!\n你取得 ${totalScore} / 10 分\nYou scored ${totalScore} out of 10`;
+            }else{
+                msg = `💪 繼續加油 Keep trying!\n你取得 ${totalScore} / 10 分\nYou scored ${totalScore} out of 10`;
+            }
+            document.getElementById("result-text").innerText = msg;
+            document.getElementById("result").style.display = "block";
+        });
+    </script>
+</body>
+</html>
